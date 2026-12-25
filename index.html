@@ -2087,6 +2087,16 @@ body.fake-landscape .partner-anchor .speech{bottom:calc(100% + 10px)}
   .squeeze-tray{bottom:2px;left:auto;right:8px;min-height:24px;padding:2px 8px;font-size:11px}
   .squeeze-tray .tray-title{font-size:11px}
 }
+
+/* 手机横屏非游戏页提示层：列表页竖屏一屏放得下，横屏只能挤成一条 */
+#landscapeGate{position:fixed;inset:0;z-index:9999;background:rgba(24,58,76,.86);display:flex;
+  align-items:center;justify-content:center;padding:16px}
+#landscapeGate .lg-card{background:#fff;border-radius:22px;padding:18px 22px;max-width:520px;
+  width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+#landscapeGate h2{font-size:22px;margin:0 0 8px;color:var(--ink)}
+#landscapeGate p{font-size:15px;line-height:1.55;color:var(--ink2);margin:0 0 14px}
+#landscapeGate .lg-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#landscapeGate .btn{min-height:42px;font-size:15px}
 </style>
 </head>
 <body>
@@ -2906,6 +2916,37 @@ function centerLocal(el, container){
   if(isFakeLandscape()) return {x:vy - cr.top, y:cr.right - vx};
   return {x:vx - cr.left, y:vy - cr.top};
 }
+/* 手机横屏（高度 <520）时，任务/图鉴/建造等纵向列表页只有约 280px 可用，
+   竖屏体验明显更好；两个游戏才需要横屏大画面。此处给非游戏页一个提示层，
+   家长可点「仍要横屏查看」本次会话放行，平板横屏不触发。 */
+var landscapeGateDismissed = false;
+function syncLandscapeGate(){
+  var gate = document.getElementById('landscapeGate');
+  var main = document.getElementById('mainScreen');
+  var phoneLandscape = window.innerWidth > window.innerHeight && window.innerHeight < 520 && !isFakeLandscape();
+  var need = phoneLandscape && main && !main.hidden && !landscapeGateDismissed
+    && view !== 'plane' && view !== 'squeeze';
+  if(need && !gate){
+    gate = document.createElement('div');
+    gate.id = 'landscapeGate';
+    gate.innerHTML = '<div class="lg-card">'
+      + '<h2>这一页，竖屏更好看</h2>'
+      + '<p>手机横过来高度只剩一半，任务和图鉴要来回滑。把手机竖过来就能一屏看全；'
+      + '玩「阳光战机」「捏捏乐」时再横过来，画面更宽更好玩。</p>'
+      + '<div class="lg-actions">'
+      + '<button type="button" class="btn" id="lgDismiss">仍要横屏查看</button>'
+      + '<button type="button" class="btn ghost" id="lgHome">回家园</button>'
+      + '</div></div>';
+    document.body.appendChild(gate);
+    gate.querySelector('#lgDismiss').addEventListener('click', function(){
+      landscapeGateDismissed = true; syncLandscapeGate();
+    });
+    gate.querySelector('#lgHome').addEventListener('click', function(){
+      landscapeGateDismissed = false; view = 'home'; render();
+    });
+  }
+  if(gate) gate.hidden = !need;
+}
 function syncRotateLabels(){
   $all('[data-rotate-label]').forEach(function(el){
     el.textContent = isFakeLandscape() ? '竖屏玩' : '横屏玩';
@@ -2935,6 +2976,7 @@ window.addEventListener('resize', function(){
     syncRotateLabels();
     if(view === 'plane' || view === 'squeeze') render();
   }
+  syncLandscapeGate();
 });
 function burst(x, y){
   var p = fxPoint(x, y); x = p.x; y = p.y;
@@ -6580,6 +6622,7 @@ function render(){
       if(el) el.scrollTop = scrolls[sel];
     });
   }
+  syncLandscapeGate();
 }
 function say(text){ speech = text; }
 function defaultSpeech(){
@@ -11571,6 +11614,7 @@ function showScreen(name){
   $('#adoptScreen').hidden = name !== 'adopt';
   $('#mainScreen').hidden = name !== 'main';
   syncMusic();
+  syncLandscapeGate();
 }
 function setupChoiceHTML(group, options, selected, multi){
   return options.map(function(opt){
