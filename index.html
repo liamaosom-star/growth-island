@@ -2054,12 +2054,12 @@ body.fake-landscape .partner-anchor .speech{bottom:calc(100% + 10px)}
 
   /* 阳光战机：压缩题目条与敌机，出生点不再贴脸 */
   .plane-wrap{padding:4px 8px 6px}
-  .plane-question{top:38px;padding:3px 10px 4px;width:min(96%,760px);border-radius:14px}
+  .plane-question{top:34px;padding:2px 10px 3px;width:min(96%,760px);border-radius:14px}
   .plane-question .q-meta{margin-bottom:1px;gap:4px}
-  .plane-question .chip{padding:2px 7px;font-size:11px}
-  .plane-question .q-text{font-size:14px;line-height:1.22}
-  .plane-question .speak-btn{width:26px;height:26px;min-height:26px}
-  .plane-question .plane-protect{margin-top:2px;padding:1px 8px;font-size:10.5px}
+  .plane-question .chip{padding:1px 6px;font-size:10px}
+  .plane-question .q-text{font-size:13.5px;line-height:1.18}
+  .plane-question .speak-btn{width:auto;min-width:52px;height:24px;min-height:24px;padding:0 6px;font-size:10px;white-space:nowrap}
+  .plane-question .plane-protect{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:2px;padding:1px 8px;font-size:10px;white-space:nowrap}
   .plane-dots{display:none}
   .plane-enemy{width:clamp(68px,12%,104px)}
   .plane-enemy .enemy-label{margin-top:-18px;padding:3px 7px;font-size:12px;border-width:2px;border-radius:10px}
@@ -6952,7 +6952,7 @@ function planeHTML(){
     + '<button type="button" class="speak-btn" data-action="speak-plane" aria-label="朗读题目">' + icon('volume') + '<span>读题</span></button></div>'
     + '<p class="q-text" id="planeQText" aria-live="polite"></p>'
     + '<p class="q-hint" id="planeQHint"></p>'
-    + '<span class="plane-protect" id="planeProtect" hidden>' + icon('volume') + '先听题目，听完再打</span>'
+    + '<span class="plane-protect" id="planeProtect" hidden>' + icon('volume') + '先听题，慢慢落…</span>'
     + '<div class="plane-dots" id="planeDots"></div></div>'
     + '<div id="planeFxLayer"></div><div id="planeEnemyLayer"></div><div id="planeBulletLayer"></div>'
     + '<div class="plane-laser" id="planeLaser" hidden></div>'
@@ -7154,9 +7154,9 @@ function spawnPlaneQuestion(){
   var qBox = $('#planeQuestion');
   var qBottom = qBox ? (qBox.offsetTop + qBox.offsetHeight) : 110;
   var playerY = planePlayerY();
-  /* 出生点贴着题目框下沿，不再死钳在屏幕正中；与玩家至少留 72px 下落距离 */
-  var spawnY = Math.min(qBottom + 56, playerY - 72);
-  spawnY = Math.max(spawnY, qBottom + 20);
+  /* 从题目框下沿完整露出（约 36px 让云朵不被挡住），全程缓缓往下落 */
+  var spawnY = Math.min(qBottom + 36, playerY - 60);
+  spawnY = Math.max(spawnY, 48);
   G.spawnY = spawnY;
   var layer = $('#planeEnemyLayer');
   item.options.forEach(function(opt, i){
@@ -7183,12 +7183,13 @@ function spawnPlaneQuestion(){
 }
 function planeBaseSpeed(){
   var size = planeStageSize();
-  /* 按实际可用下落距离自适应速度：约 13 秒走完全程（3-4 岁 15 秒），
-     横屏矮屏不再出现刚出生就贴脸、两三秒撞机的问题 */
+  /* 按实际可用下落距离自适应速度：横屏约 20 秒缓缓落到底，竖屏约 13 秒，
+     不再出现刚出生就贴脸、两三秒撞机的问题 */
   var spawn = (planeGame && planeGame.spawnY) || size.h * 0.42;
   var travel = Math.max(48, planePlayerY() - spawn);
-  var sec = S.profile.age === '3-4岁' ? 15 : S.profile.age === '幼小衔接' ? 11 : 13;
-  return Math.max(5, Math.min(26, travel / sec));
+  var shortScreen = size.h < 430;
+  var sec = shortScreen ? 20 : (S.profile.age === '3-4岁' ? 15 : S.profile.age === '幼小衔接' ? 11 : 13);
+  return Math.max(4, Math.min(26, travel / sec));
 }
 function planeProtected(G){
   return !!(G && (G.narrating || G.time < G.protectUntil));
@@ -7312,7 +7313,7 @@ function planeLoop(ts){
     G.enemies.forEach(function(en){ en.el.classList.toggle('protected', protectedNow); });
   }
   var protectText = (G.narrating && !voiceAudioStarted && G.time > 3)
-    ? '语音加载中，云朵怪先等你…' : '先听题目，听完再打';
+    ? '语音加载中，慢慢飘…' : '先听题，慢慢落…';
   if(protectedNow && protectText !== G.protectText){
     G.protectText = protectText;
     var pill2 = $('#planeProtect');
@@ -7386,7 +7387,8 @@ function planeLoop(ts){
       en.x += en.vx * dt;
       en.vx += Math.max(-160, Math.min(160, (G.playerX - en.x))) * dt * 1.4;
     } else if(protectedNow){
-      /* 保护期悬停：不下落，只轻轻上下浮动，等孩子听完题 */
+      /* 保护期缓缓下降（1/4 速度）：看得见在落，但慢慢飘，听完题也不会撞上来 */
+      en.y += base * 0.25 * dt;
       en.wobble += dt * 2.1;
       en.x += Math.sin(en.wobble) * 13 * dt;
     } else {
