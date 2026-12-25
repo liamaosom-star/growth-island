@@ -1,0 +1,21 @@
+背景音乐授权记录
+================
+
+曲目：Pocket Sunshine
+来源：individuation.dev 免费游戏音乐
+来源页：https://individuation.dev/free-video-game-music/pocket-sunshine/
+原文件：pocket-sunshine-loop.wav（官网标注为游戏无缝循环版，
+  1:45，F 大调，128 BPM；本项目转码为 bgm-pocket-sunshine.mp3，
+  96kbps 单声道，未改编曲）
+下载日期：2026-12-25
+授权：CC0 1.0 Universal（Public Domain Dedication）
+授权文本：https://creativecommons.org/publicdomain/zero/1.0/
+
+说明：
+- 来源页原文：royalty-free under a CC0 license，可用于游戏、视频、
+  直播，包括出售的游戏与盈利视频，可改编，无需署名。
+- CC0 表示作者放弃版权，可免费用于商业与非商业用途，包括游戏，
+  无需署名。本文件仅作来源留档。
+- 更换记录：2026-12-25 用户从 10 首候选曲目中选定本曲试用，
+  替换此前曲目《Happy Clappy Loop》（OwlishMedia，CC0，
+  OpenGameArt.org）。说话暂停、整体小音量与开关逻辑保持不变。
