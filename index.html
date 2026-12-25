@@ -2011,6 +2011,82 @@ body.fake-landscape .partner-anchor .speech{bottom:calc(100% + 10px)}
 .next-wish .nw-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#ffd166,var(--sun),#ff8a3d);
   transition:width .5s ease}
 .next-wish p{color:var(--ink2);font-size:13.5px;font-weight:700;line-height:1.5}
+
+/* 横屏矮屏（手机横放，高度 ≤480px）：压薄顶栏底栏、图鉴改多列、
+   游戏区重新分配高度，避免整页挤成一条、甜点图案被压扁 */
+@media(orientation:landscape) and (max-height:480px){
+  .topbar{padding:3px 8px;gap:5px;min-height:40px}
+  .topbar .stat-pill{padding:3px 7px;font-size:13px;min-height:30px}
+  .topbar .mode-switch button{padding:3px 8px;font-size:12px;min-height:28px}
+  .topbar .parent-btn{padding:4px 8px;font-size:12px;min-height:30px}
+  .topbar .master-sound-btn{min-height:30px;padding:4px 8px;font-size:12px}
+  .bottomnav{padding:2px 8px 3px;margin:2px 8px 3px}
+  .bottomnav button{min-height:40px;padding:2px;font-size:11.5px}
+  .bottomnav button .icon{width:18px;height:18px}
+  .page{padding:6px 12px 10px}
+  .page h2{font-size:19px}
+  .page-sub{font-size:12px;line-height:1.35;margin-bottom:6px}
+  .section-title{font-size:15px;margin:7px 0 5px}
+  .card{padding:10px 12px}
+  .entry-card{min-height:48px;padding:6px 10px}
+  .entry-card h3{font-size:14px}
+  .entry-card p{font-size:11.5px;line-height:1.3}
+  .task-card{padding:6px 10px}
+  .atlas-grid{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+  .atlas-item{padding:6px;min-height:0}
+  .atlas-item h4{font-size:12px}
+  .atlas-item p{font-size:10.5px;line-height:1.25}
+  .atlas-ic{height:48px}
+  .atlas-ic img,.atlas-ic svg{max-height:46px}
+  .stage-card{padding:6px}
+  .stage-card .partner-svg{max-height:64px}
+  .map-node{padding:4px 8px;font-size:12px}
+  .wish-card{padding:8px 10px}
+  .wish-card h3{font-size:14px}
+  .wish-card p{font-size:11px;line-height:1.3}
+  .cal-cell{min-height:34px;padding:2px}
+  .cal-cell span{font-size:10px}
+  .partner-layout{grid-template-columns:minmax(150px,0.8fr) 1.2fr;gap:8px}
+  .partner-stage{min-height:0}
+  .partner-stage .partner-svg{max-height:110px}
+  .btn{min-height:38px;padding:7px 14px;font-size:14px}
+  .btn.small{min-height:32px;padding:5px 10px;font-size:12.5px}
+
+  /* 阳光战机：压缩题目条与敌机，出生点不再贴脸 */
+  .plane-wrap{padding:4px 8px 6px}
+  .plane-question{top:38px;padding:3px 10px 4px;width:min(96%,760px);border-radius:14px}
+  .plane-question .q-meta{margin-bottom:1px;gap:4px}
+  .plane-question .chip{padding:2px 7px;font-size:11px}
+  .plane-question .q-text{font-size:14px;line-height:1.22}
+  .plane-question .speak-btn{width:26px;height:26px;min-height:26px}
+  .plane-question .plane-protect{margin-top:2px;padding:1px 8px;font-size:10.5px}
+  .plane-dots{display:none}
+  .plane-enemy{width:clamp(68px,12%,104px)}
+  .plane-enemy .enemy-label{margin-top:-18px;padding:3px 7px;font-size:12px;border-width:2px;border-radius:10px}
+  .plane-player{width:72px;height:72px}
+  .plane-player .pilot{width:28px;height:28px}
+  .plane-hud{top:4px;left:6px;right:6px}
+  .plane-hud .hud-pill{min-height:30px;padding:3px 9px;font-size:12px}
+  .plane-icon-btn{width:32px;height:32px}
+  .plane-energy{bottom:4px;left:6px;padding:3px 8px;font-size:11px}
+
+  /* 捏捏乐：袋子上下留白收紧，题目条变窄，四颗甜点拿到足够画布高度 */
+  .squeeze-wrap{padding:2px 6px 4px}
+  .squeeze-hud{top:2px;left:4px;right:4px}
+  .squeeze-hud .hud-pill{min-height:26px;padding:2px 8px;font-size:11px}
+  .squeeze-bag{top:34px;bottom:24px;padding:8px 8px 6px;gap:8px;width:98%;border-radius:18px}
+  .squeeze-label{width:200px;padding:6px 10px}
+  .squeeze-label .q-meta{margin-bottom:2px;gap:3px}
+  .squeeze-label .chip{font-size:10px;padding:2px 6px}
+  .squeeze-label .q-text{font-size:14px;line-height:1.25}
+  .squeeze-label .speak-btn{width:26px;height:26px;min-height:26px}
+  .squeeze-items{padding:0;gap:4px}
+  .squeeze-item{padding:1px;min-height:0}
+  .squeeze-item .sq-art{width:100%}
+  .squeeze-item .sq-label{margin-top:-8px;padding:2px 6px;font-size:12px}
+  .squeeze-tray{bottom:2px;left:auto;right:8px;min-height:24px;padding:2px 8px;font-size:11px}
+  .squeeze-tray .tray-title{font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -5546,7 +5622,7 @@ var VOICE_HINT = {
 "榜眼是第二名。":"assets/voice/h624.mp3",
 "古人手绘地图。":"assets/voice/h625.mp3"
 };
-var voiceGen = 0, voicePlaying = false;
+var voiceGen = 0, voicePlaying = false, voiceAudioStarted = false;
 var voiceNode = null, voiceTimer = null;
 var voiceBufCache = {}, voiceBufOrder = [];
 /* 预录语音走 WebAudio（fetch 整段下载 + 解码后播放），和背景音乐同一条路。
@@ -5679,6 +5755,7 @@ function playClips(seq, opts, onFail, onDone){
       try{ node.detune.value = -1200 * Math.log(rate) / Math.LN2; }catch(e){}
       node.connect(ctx.destination);
       voiceNode = node;
+      voiceAudioStarted = true;
       clearTimeout(loadHintTimer);
       node.onended = function(){
         played++;
@@ -6203,7 +6280,7 @@ function speakPartner(text){
 function stopSpeech(){
   speechGen++;
   voiceGen++;
-  voicePlaying = false; notifyVoiceState();
+  voicePlaying = false; voiceAudioStarted = false; notifyVoiceState();
   stopClipPlayback();
   try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
 }
@@ -6874,12 +6951,13 @@ function planeStageSize(force){
   return planeSizeCache;
 }
 window.addEventListener('resize', function(){ planeSizeCache = null; });
+function planePlayerY(){ var h = planeStageSize().h; return h < 430 ? h - 38 : h - 118; }
 function initPlane(){
   var st = $('#planeStage');
   if(!st) return;
   var size = planeStageSize(true);
   var player = $('#planePlayer');
-  if(player){ player.style.left = (size.w / 2) + 'px'; player.style.top = ((size.h < 430 ? size.h - 72 : size.h - 118)) + 'px'; }
+  if(player){ player.style.left = (size.w / 2) + 'px'; player.style.top = planePlayerY() + 'px'; }
   function moveTo(e){
     if(!planeGame || planeGame.state !== 'playing') return;
     var lx = localPoint(e, st).x;
@@ -7013,24 +7091,30 @@ function spawnPlaneQuestion(){
   if(subj) subj.textContent = item.subject + ' · ' + S.profile.age;
   if(qt) qt.textContent = item.q;
   if(qh) qh.textContent = '';
-  /* 朗读保护期：题目没读完之前云朵怪悬停不下落、子弹不判定、激光不开，
-     孩子听完想好再打。语音关掉时也留 2.4 秒看题时间；朗读回调万一
-     没回来，14 秒后自动解除，绝不卡死。 */
+  /* 朗读保护期：题目没读完之前云朵怪悬停不下落、子弹不判定、激光不开。
+     预录语音弱网单次最多等 20 秒并重试一次，兜底放宽到 60 秒，避免题还没读
+     保护期就先到期；朗读结束后再留 1.8 秒反应，静音/关语音留 6 秒看题。 */
   var qIdx = G.qIndex;
   G.narrating = true;
-  G.protectUntil = G.time + 2.4;
-  G.narrateDeadline = G.time + 14;
+  var silent = S.muted || !S.voice;
+  G.protectUntil = G.time + (silent ? 6 : 4);
+  G.narrateDeadline = G.time + 60;
   G.firing = false;
   var started = speakQuestion(item, false, function(){
     if(planeGame !== G || G.qIndex !== qIdx) return;
     G.narrating = false;
-    G.protectUntil = Math.max(G.protectUntil, G.time + 0.6);
+    G.protectUntil = Math.max(G.protectUntil, G.time + 1.8);
   });
-  if(!started) G.narrating = false;
+  if(!started){ G.narrating = false; G.protectUntil = Math.max(G.protectUntil, G.time + 6); }
   var size = planeStageSize();
   var lanes = [0.18, 0.5, 0.82];
   var qBox = $('#planeQuestion');
-  var spawnY = Math.min(qBox ? qBox.offsetTop + qBox.offsetHeight + 58 : 215, size.h * 0.5);
+  var qBottom = qBox ? (qBox.offsetTop + qBox.offsetHeight) : 110;
+  var playerY = planePlayerY();
+  /* 出生点贴着题目框下沿，不再死钳在屏幕正中；与玩家至少留 72px 下落距离 */
+  var spawnY = Math.min(qBottom + 56, playerY - 72);
+  spawnY = Math.max(spawnY, qBottom + 20);
+  G.spawnY = spawnY;
   var layer = $('#planeEnemyLayer');
   item.options.forEach(function(opt, i){
     var el = document.createElement('div');
@@ -7056,9 +7140,12 @@ function spawnPlaneQuestion(){
 }
 function planeBaseSpeed(){
   var size = planeStageSize();
-  /* 云朵怪下落明显放慢（约为原来的一半多一点），给孩子听题想题的时间 */
-  var byAge = S.profile.age === '3-4岁' ? 0.02 : S.profile.age === '幼小衔接' ? 0.03 : 0.025;
-  return Math.max(14, size.h * byAge);
+  /* 按实际可用下落距离自适应速度：约 13 秒走完全程（3-4 岁 15 秒），
+     横屏矮屏不再出现刚出生就贴脸、两三秒撞机的问题 */
+  var spawn = (planeGame && planeGame.spawnY) || size.h * 0.42;
+  var travel = Math.max(48, planePlayerY() - spawn);
+  var sec = S.profile.age === '3-4岁' ? 15 : S.profile.age === '幼小衔接' ? 11 : 13;
+  return Math.max(5, Math.min(26, travel / sec));
 }
 function planeProtected(G){
   return !!(G && (G.narrating || G.time < G.protectUntil));
@@ -7138,7 +7225,7 @@ function planeLoop(ts){
   G.lastTs = ts;
   G.time += dt;
   var size = planeStageSize();
-  var playerY = size.h < 430 ? size.h - 72 : size.h - 118;
+  var playerY = planePlayerY();
 
   /* 移动：指针目标 + 方向键 */
   var keyDir = (planeKeys.ArrowRight || planeKeys.d ? 1 : 0) - (planeKeys.ArrowLeft || planeKeys.a ? 1 : 0);
@@ -7180,6 +7267,13 @@ function planeLoop(ts){
     var pill = $('#planeProtect');
     if(pill) pill.hidden = !protectedNow;
     G.enemies.forEach(function(en){ en.el.classList.toggle('protected', protectedNow); });
+  }
+  var protectText = (G.narrating && !voiceAudioStarted && G.time > 3)
+    ? '语音加载中，云朵怪先等你…' : '先听题目，听完再打';
+  if(protectedNow && protectText !== G.protectText){
+    G.protectText = protectText;
+    var pill2 = $('#planeProtect');
+    if(pill2) pill2.innerHTML = icon('volume') + protectText;
   }
 
   /* 手动射击：按住才发射；保护期内不开火 */
